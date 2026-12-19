@@ -20,11 +20,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const descriptionInput = document.getElementById("description");
     const categoryInput = document.getElementById("category");
     const technologiesInput = document.getElementById("technologies");
-    const coverInput = document.getElementById("cover_image_url");
+
     const coverFileInput = document.getElementById("cover_image_file");
     const coverPreview = document.getElementById("cover-preview");
-
-    let selectedCoverFile = null;
+    const coverDropzone = document.getElementById("cover-dropzone");
+    const coverDropContent = document.getElementById("cover-drop-content");
+    const removeCoverButton = document.getElementById("remove-cover");
 
     const demoInput = document.getElementById("demo_url");
     const githubInput = document.getElementById("github_url");
@@ -32,6 +33,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     const orderInput = document.getElementById("sort_order");
     const featuredInput = document.getElementById("is_featured");
 
+    let selectedCoverFile = null;
+    let existingCoverURL = "";
+    let previewObjectURL = null;
 
     // =====================================
     // CHECK SUPABASE
@@ -44,7 +48,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         alert("Supabase configuration tidak ditemukan.");
         return;
     }
-
 
     // =====================================
     // PROJECT ID
@@ -60,7 +63,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         formHeading.textContent = "Update Project Information";
         saveButton.innerHTML = "<span>✓</span> Update Project";
     }
-
 
     // =====================================
     // CHECK ADMIN
@@ -114,7 +116,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-
     // =====================================
     // MESSAGE
     // =====================================
@@ -130,7 +131,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
     }
-
 
     // =====================================
     // GENERATE SLUG
@@ -163,6 +163,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
+    // =====================================
+    // AUTO SLUG
+    // =====================================
 
     let slugManuallyEdited = false;
 
@@ -177,7 +180,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
     });
-
 
     // =====================================
     // URL VALIDATION
@@ -212,16 +214,36 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     }
 
-
     // =====================================
     // COVER IMAGE PREVIEW
     // =====================================
 
-    coverFileInput.addEventListener("change", () => {
+    function displayCoverPreview(src) {
 
-        const file = coverFileInput.files[0];
+        coverPreview.src = src;
+        coverPreview.hidden = false;
 
-        selectedCoverFile = null;
+        coverDropContent.hidden = true;
+        removeCoverButton.hidden = false;
+
+    }
+
+    function resetCoverPreview() {
+
+        if (previewObjectURL) {
+            URL.revokeObjectURL(previewObjectURL);
+            previewObjectURL = null;
+        }
+
+        coverPreview.src = "";
+        coverPreview.hidden = true;
+
+        coverDropContent.hidden = false;
+        removeCoverButton.hidden = true;
+
+    }
+
+    function handleCoverFile(file) {
 
         if (!file) return;
 
@@ -232,24 +254,100 @@ document.addEventListener("DOMContentLoaded", async () => {
         ];
 
         if (!allowedTypes.includes(file.type)) {
+
             alert("Format gambar harus JPG, PNG, atau WebP.");
+
             coverFileInput.value = "";
+
             return;
         }
 
         if (file.size > 5 * 1024 * 1024) {
+
             alert("Ukuran gambar maksimal 5 MB.");
+
             coverFileInput.value = "";
+
             return;
+        }
+
+        if (previewObjectURL) {
+            URL.revokeObjectURL(previewObjectURL);
         }
 
         selectedCoverFile = file;
 
-        coverPreview.src = URL.createObjectURL(file);
-        coverPreview.hidden = false;
+        previewObjectURL = URL.createObjectURL(file);
+
+        displayCoverPreview(previewObjectURL);
+
+    }
+
+    // Klik area upload untuk memilih gambar
+
+    coverDropzone.addEventListener("click", () => {
+        coverFileInput.click();
+    });
+
+    // Pilih gambar dari komputer
+
+    coverFileInput.addEventListener("change", () => {
+
+        const file = coverFileInput.files[0];
+
+        handleCoverFile(file);
 
     });
 
+    // Drag over
+
+    coverDropzone.addEventListener("dragover", (event) => {
+
+        event.preventDefault();
+
+        coverDropzone.classList.add("dragover");
+
+    });
+
+    // Drag keluar area
+
+    coverDropzone.addEventListener("dragleave", (event) => {
+
+        if (!coverDropzone.contains(event.relatedTarget)) {
+            coverDropzone.classList.remove("dragover");
+        }
+
+    });
+
+    // Drop gambar
+
+    coverDropzone.addEventListener("drop", (event) => {
+
+        event.preventDefault();
+
+        coverDropzone.classList.remove("dragover");
+
+        const file = event.dataTransfer.files[0];
+
+        handleCoverFile(file);
+
+    });
+
+    // Hapus atau reset gambar
+
+    removeCoverButton.addEventListener("click", (event) => {
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        selectedCoverFile = null;
+        existingCoverURL = "";
+
+        coverFileInput.value = "";
+
+        resetCoverPreview();
+
+    });
 
     // =====================================
     // UPLOAD COVER IMAGE TO SUPABASE
@@ -330,10 +428,12 @@ document.addEventListener("DOMContentLoaded", async () => {
                     ? data.technologies.join(", ")
                     : "";
 
-            coverInput.value = data.cover_image_url || "";
-            if (data.cover_image_url) {
-                coverPreview.src = data.cover_image_url;
-                coverPreview.hidden = false;
+            existingCoverURL = data.cover_image_url || "";
+
+            if (existingCoverURL) {
+
+                displayCoverPreview(existingCoverURL);
+
             }
 
             demoInput.value = data.demo_url || "";
@@ -345,7 +445,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             featuredInput.checked = Boolean(data.is_featured);
 
-            // Slug sudah memiliki nilai dari database.
             slugManuallyEdited = true;
 
         } catch (error) {
@@ -362,7 +461,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
     }
-
 
     // =====================================
     // SAVE PROJECT
@@ -395,18 +493,17 @@ document.addEventListener("DOMContentLoaded", async () => {
                 throw new Error("Status project tidak valid.");
             }
 
-
-            // Ubah input teknologi menjadi JavaScript array.
             const technologies = normalizeTechnologies(
                 technologiesInput.value
             );
 
+            // Jika ada gambar baru, upload ke Supabase.
+            // Jika tidak, gunakan gambar lama.
+            // Jika gambar dihapus, URL menjadi null.
+
             const coverImageURL = selectedCoverFile
                 ? await uploadCoverImage(selectedCoverFile)
-                : validateOptionalURL(
-                    coverInput.value,
-                    "Cover Image URL"
-                );
+                : existingCoverURL || null;
 
             const projectData = {
 
@@ -440,7 +537,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             };
 
-
             let result;
 
             if (isEditMode) {
@@ -462,11 +558,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             }
 
-
             if (result.error) {
                 throw result.error;
             }
-
 
             showMessage(
                 isEditMode
@@ -480,7 +574,6 @@ document.addEventListener("DOMContentLoaded", async () => {
             setTimeout(() => {
                 window.location.href = "projects.html";
             }, 1200);
-
 
         } catch (error) {
 
@@ -500,7 +593,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
     });
-
 
     // =====================================
     // LOGOUT
@@ -534,7 +626,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
 
     });
-
 
     // =====================================
     // INITIALIZE
