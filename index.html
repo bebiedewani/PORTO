@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Developer Portfolio</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+    (function () {
+        emailjs.init({
+            publicKey: "cOvUgQiAkSxcDl-1I"
+        });
+    })();
+</script>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="#home" class="logo">
+                &lt;/&gt; PORTO
+            </a>
+
+            <nav class="nav-menu">
+                 <a href="#home">Home</a>
+                <a href="#projects">Projects</a>
+                <a href="#about">About</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Buka menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <a href="https://wa.me/62895385836327?text=Halo%2C%20saya%20tertarik%20menghubungi%20Anda."
+                class="nav-button"
+                target="_blank"
+                rel="noopener noreferrer">
+                    Let's Talk
+            </a>
+
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <p class="hero-label">HELLO, WELCOME TO MY PORTFOLIO</p>
+
+                <h1>
+                    Building Better
+                    <span>Digital Solutions.</span>
+                </h1>
+
+                <p class="hero-description">
+                    I'm an Informatics Engineering student
+                    passionate about technology, programming,
+                    and creating useful digital applications.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary">
+                        View My Projects
+                    </a>
+
+                    <a href="#about" class="btn-secondary">
+                        About Me
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span>const</span> developer = {</p>
+                        <p>&nbsp;&nbsp;name: <span>"PORTO"</span>,</p>
+                        <p>&nbsp;&nbsp;field: <span>"Informatics"</span>,</p>
+                        <p>&nbsp;&nbsp;passion: <span>"Technology"</span></p>
+                        <p>};</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects section">
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="section-label">MY WORK</p>
+                <h2>Featured Projects</h2>
+                <p>
+                    Some applications and digital projects
+                    that I have developed.
+                </p>
+            </div>
+
+            <!-- PROJECT FILTER -->
+            <div class="project-filters" id="project-filters">
+
+                <button class="filter-btn active"
+                        data-category="all"
+                        type="button">
+                    All Projects
+                </button>
+
+            </div>
+                        <!-- PROJECT SEARCH -->
+            <div class="project-search">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="search"
+                    id="project-search"
+                    placeholder="Search projects, technologies..."
+                    autocomplete="off"
+                    aria-label="Search projects"
+                >
+            </div>
+
+            <div class="project-grid" id="project-grid">
+
+                <p class="project-loading">
+                    Loading projects...
+                </p>
+
+            </div>
+  
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about section">
+        <div class="container about-content">
+
+            <div class="about-text">
+                <p class="section-label">GET TO KNOW ME</p>
+                <h2>About Me</h2>
+
+                <p>
+                    I'm an Informatics Engineering student
+                    interested in software development,
+                    web technologies, and problem solving.
+
+                    I enjoy learning new technologies and
+                    transforming ideas into useful applications.
+                </p>
+
+                <a href="#contact" class="btn-primary">
+                    Let's Connect
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section id="education" class="education-section">
+
+        <div class="section-heading">
+            <span class="eyebrow">MY BACKGROUND</span>
+            <h2>Education</h2>
+            <p>My academic journey and educational background.</p>
+        </div>
+
+        <div id="public-education-list" class="public-education-list">
+            <p>Loading education...</p>
+        </div>
+
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="experience-section">
+        <div class="section-heading">
+            <span class="eyebrow">MY JOURNEY</span>
+            <h2>Work Experience</h2>
+            <p>My professional experience and career journey.</p>
+        </div>
+
+        <div id="public-experience-list" class="public-experience-list">
+            <p>Loading experience...</p>
+        </div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section id="certificates" class="certificates-section">
+
+        <div class="section-heading">
+            <span class="eyebrow">MY ACHIEVEMENTS</span>
+            <h2>Certificates</h2>
+            <p>Professional certifications and achievements.</p>
+        </div>
+
+        <div id="public-certificates-list" class="public-certificates-list">
+            <p>Loading certificates...</p>
+        </div>
+
+    </section>
+    
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="skills section">
+        <div class="container">
+
+            <div class="section-heading">
+                <p class="section-label">MY EXPERTISE</p>
+                <h2>Technical Skills</h2>
+                <p>Technologies I use and continue to explore.</p>
+            </div>
+
+            <div class="skills-grid">
+
+                <a href="skills.html?skill=html" class="skill-item">HTML</a>
+
+                <a href="skills.html?skill=css" class="skill-item">CSS</a>
+
+                <a href="skills.html?skill=javascript" class="skill-item">JavaScript</a>
+
+                <a href="skills.html?skill=python" class="skill-item">Python</a>
+
+                <a href="skills.html?skill=react" class="skill-item">React</a>
+
+                <a href="skills.html?skill=mysql" class="skill-item">MySQL</a>
+
+                <a href="skills.html?skill=git" class="skill-item">Git</a>
+
+                <a href="skills.html?skill=flutter" class="skill-item">Flutter</a>
+
+            </div>
+
+        </div>
+    </section>
+
+    
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact section">
+    <div class="container contact-content">
+
+        <p class="section-label">GET IN TOUCH</p>
+
+        <h2>Let's Build Something Great Together.</h2>
+
+        <p>
+            Have a project in mind or want to collaborate?
+            Feel free to get in touch.
+        </p>
+
+        <form id="contact-form" class="contact-form">
+
+            <div class="contact-field">
+                <label for="contact-name">Full Name</label>
+                <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    placeholder="Enter your name"
+                    maxlength="100"
+                    required
+                >
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-email">Email Address</label>
+                <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    placeholder="Enter your email"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-title">Subject</label>
+                <input
+                    type="text"
+                    id="contact-title"
+                    name="title"
+                    placeholder="What would you like to discuss?"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="contact-field">
+                <label for="contact-message">Your Message</label>
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    maxlength="2000"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+
+            </div>
+            <!-- Anti Spam Honeypot -->
+            <div class="website-field" aria-hidden="true">
+                <input
+                    type="text"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button type="submit" class="btn-primary" id="contact-submit">
+                Send Message
+            </button>
+
+            <p id="contact-status" role="status" aria-live="polite"></p>
+
+        </form>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 PORTO. All rights reserved.</p>
+            <p>Designed & Developed with passion.</p>
+        </div>
+    </footer>
+    
+<!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Konfigurasi Supabase -->
+<script src="supabase-config.js"></script>
+
+<!-- JavaScript PORTO -->
+<script src="script.js"></script>
+
+<!-- JavaScript Education -->
+<script src="education-public.js"></script>
+
+<!-- JavaScript Experience -->
+<script src="experience-public.js"></script>
+
+<!-- JavaScript Certificates -->
+<script src="certificates-public.js"></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const contactForm = document.getElementById("contact-form");
+    const submitButton = document.getElementById("contact-submit");
+    const statusMessage = document.getElementById("contact-status");
+
+    if (!contactForm || !submitButton || !statusMessage) return;
+
+    const formOpenedAt = Date.now();
+
+    contactForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        // Validasi formulir
+        if (!contactForm.reportValidity()) return;
+
+        // Pemeriksaan anti-spam
+        const honeypot = contactForm.elements["website"];
+
+        if (honeypot.value.trim() !== "") {
+            statusMessage.textContent =
+                "Pesan tidak dapat diproses.";
+            return;
+        }
+
+        // Mencegah pengiriman terlalu cepat
+        if (Date.now() - formOpenedAt < 3000) {
+            statusMessage.textContent =
+                "Silakan tunggu beberapa detik sebelum mengirim pesan.";
+            return;
+        }
+
+        // Mengambil data formulir
+        const templateParams = {
+            name: contactForm.elements["name"].value.trim(),
+            email: contactForm.elements["email"].value.trim(),
+            title: contactForm.elements["title"].value.trim(),
+            message: contactForm.elements["message"].value.trim(),
+            time: new Date().toLocaleString("id-ID", {
+                timeZone: "Asia/Jakarta"
+            })
+        };
+
+        // Status pengiriman
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        statusMessage.textContent = "";
+        statusMessage.className = "";
+
+        try {
+            // 1. Simpan pesan ke Supabase
+            const { error: databaseError } = await supabaseClient
+                .from("contact_messages")
+                .insert([
+                    {
+                        name: templateParams.name,
+                        email: templateParams.email,
+                        subject: templateParams.title,
+                        message: templateParams.message
+                    }
+                ]);
+
+            if (databaseError) {
+                throw databaseError;
+            }
+
+            // 2. Kirim notifikasi email melalui EmailJS
+            await emailjs.send(
+                "service_31mlrll",
+                "template_9ien8ia",
+                templateParams
+            );
+
+            statusMessage.textContent =
+                "✓ Pesan berhasil disimpan dan dikirim. Terima kasih telah menghubungi PORTO.";
+
+            statusMessage.className = "contact-success";
+
+            contactForm.reset();
+
+        } catch (error) {
+            console.error("Contact Form Error:", error);
+
+            statusMessage.textContent =
+                "✕ Pesan belum berhasil diproses. Silakan coba kembali.";
+
+            statusMessage.className = "contact-error";
+
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message";
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

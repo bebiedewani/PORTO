@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTO | Experience Management</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        .experience-form {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .experience-form .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .experience-form .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .experience-form input,
+        .experience-form select,
+        .experience-form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            font: inherit;
+            width: 100%;
+        }
+
+        .experience-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .experience-form .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .experience-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .experience-list {
+            display: grid;
+            gap: 15px;
+        }
+
+        .experience-card {
+            background: #fff;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+
+        .experience-card h3 {
+            margin-bottom: 7px;
+        }
+
+        .experience-card p {
+            margin: 6px 0;
+            line-height: 1.6;
+        }
+
+        .experience-card .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .experience-card button {
+            padding: 9px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #eee5dc;
+        }
+
+        .delete-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .visibility-btn {
+            background: #e5e7eb;
+        }
+
+        .status-message {
+            margin-top: 15px;
+        }
+
+        @media(max-width: 768px) {
+            .experience-form .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-form .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>PORTO</h2>
+            </div>
+
+            <div class="sidebar-section">
+                <p>MAIN MENU</p>
+
+                <nav class="sidebar-nav">
+                    <a href="admin.html" class="nav-link">
+                        Dashboard
+                    </a>
+
+                    <a href="projects.html" class="nav-link">
+                        Projects
+                    </a>
+
+                    <a href="skills.html" class="nav-link">
+                        Skills
+                    </a>
+
+                    <a href="profile-management.html" class="nav-link">
+                        About Me
+                    </a>
+
+                    <a href="education-management.html" class="nav-link">
+                        Education
+                    </a>
+
+                    <a href="experience-management.html" class="nav-link active">
+                        Experience
+                    </a>
+
+                    <a href="messages.html" class="nav-link">
+                        Messages
+                    </a>
+                </nav>
+            </div>
+
+            <button type="button" id="logout-button">
+                Logout
+            </button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <h2>Experience Management</h2>
+            </header>
+
+            <section class="management-content">
+
+                <div class="section-heading">
+                    <h2>Manage Experience</h2>
+                    <p>Add, edit, and manage your professional experience.</p>
+                </div>
+
+                <form id="experience-form" class="experience-form">
+
+                    <input type="hidden" id="experience-id">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="company">Company / Organization</label>
+                            <input
+                                type="text"
+                                id="company"
+                                required
+                                placeholder="Company name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="position">Position</label>
+                            <input
+                                type="text"
+                                id="position"
+                                required
+                                placeholder="Your position">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employment-type">Employment Type</label>
+                            <select id="employment-type">
+                                <option value="">Select employment type</option>
+                                <option value="Full-time">Full-time</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Freelance">Freelance</option>
+                                <option value="Contract">Contract</option>
+                                <option value="Self-employed">Self-employed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input
+                                type="text"
+                                id="location"
+                                placeholder="City, Country">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="start-date">Start Date</label>
+                            <input
+                                type="date"
+                                id="start-date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="end-date">End Date</label>
+                            <input
+                                type="date"
+                                id="end-date">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Description</label>
+                            <textarea
+                                id="description"
+                                placeholder="Describe your responsibilities and achievements..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sort-order">Sort Order</label>
+                            <input
+                                type="number"
+                                id="sort-order"
+                                value="1">
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="is-current">
+                                I currently work here
+                            </label>
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    id="is-visible"
+                                    checked>
+                                Show on public website
+                            </label>
+                        </div>
+
+                    </div>
+
+                    <div class="experience-actions">
+                        <button type="submit" class="btn-primary" id="save-button">
+                            Save Experience
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secondary"
+                            id="cancel-button"
+                            hidden>
+                            Cancel Edit
+                        </button>
+                    </div>
+
+                    <p id="experience-status" class="status-message"></p>
+
+                </form>
+
+                <div class="section-heading">
+                    <h2>Experience List</h2>
+                </div>
+
+                <div id="experience-list" class="experience-list">
+                    <p>Loading experience...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="experience-management.js"></script>
+
+</body>
+</html>

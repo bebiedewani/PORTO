@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Certificate Management | PORTO</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                PORTO
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="nav-link">Dashboard</a>
+                <a href="projects.html" class="nav-link">Projects</a>
+                <a href="skills.html" class="nav-link">Skills</a>
+                <a href="profile-management.html" class="nav-link">About Me</a>
+                <a href="education-management.html" class="nav-link">Education</a>
+                <a href="experience-management.html" class="nav-link">Experience</a>
+                <a href="certificates.html" class="nav-link active">Certificates</a>
+                <a href="messages.html" class="nav-link">Messages</a>
+            </nav>
+
+            <button type="button" id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div class="page-heading">
+                    <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
+                    <h1>Certificate Management</h1>
+                    <p>
+                        Manage your professional certificates and achievements.
+                    </p>
+                </div>
+
+            </header>
+
+            <!-- CERTIFICATE FORM -->
+            <section class="management-section">
+
+                <div class="section-heading">
+                    <h2 id="formTitle">Add New Certificate</h2>
+                    <p>Fill in the certificate information below.</p>
+                </div>
+
+                <form id="certificateForm">
+
+                    <input type="hidden" id="certificateId">
+
+                    <!-- CERTIFICATE NAME -->
+                    <div class="form-group">
+
+                        <label for="certificateName">
+                            Certificate Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="certificateName"
+                            required
+                            placeholder="Example: Web Development Certificate">
+
+                    </div>
+
+                    <!-- ISSUER -->
+                    <div class="form-group">
+
+                        <label for="issuer">
+                            Issuing Organization *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="issuer"
+                            required
+                            placeholder="Example: Google">
+
+                    </div>
+
+                    <!-- ISSUE DATE -->
+                    <div class="form-group">
+
+                        <label for="issueDate">
+                            Issue Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="issueDate">
+
+                    </div>
+
+                    <!-- EXPIRY DATE -->
+                    <div class="form-group">
+
+                        <label for="expiryDate">
+                            Expiry Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="expiryDate">
+
+                    </div>
+
+                    <!-- CREDENTIAL ID -->
+                    <div class="form-group">
+
+                        <label for="credentialId">
+                            Credential ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="credentialId"
+                            placeholder="Certificate ID">
+
+                    </div>
+
+                    <!-- CREDENTIAL URL -->
+                    <div class="form-group">
+
+                        <label for="credentialUrl">
+                            Credential URL
+                        </label>
+
+                        <input
+                            type="url"
+                            id="credentialUrl"
+                            placeholder="https://example.com/verify">
+
+                    </div>
+
+                    <!-- CERTIFICATE IMAGE UPLOAD -->
+                    <div class="form-group">
+
+                        <label for="certificateImage">
+                            Certificate Image
+                        </label>
+
+                        <div
+                            id="certificateDropzone"
+                            class="upload-dropzone"
+                            role="button"
+                            tabindex="0"
+                            aria-label="Upload certificate image">
+
+                            <!-- UPLOAD PLACEHOLDER -->
+                            <div id="uploadPlaceholder">
+
+                                <div class="upload-icon">✦</div>
+
+                                <h3>Upload Certificate Image</h3>
+
+                                <p>
+                                    Drag & drop your image here or click to browse.
+                                </p>
+
+                                <small>
+                                    PNG, JPG, JPEG, WEBP (Max. 5 MB)
+                                </small>
+
+                            </div>
+
+                            <!-- IMAGE PREVIEW -->
+                            <div id="imagePreviewContainer" hidden>
+
+                                <img
+                                    id="certificatePreview"
+                                    src=""
+                                    alt="Certificate Preview">
+
+                                <button
+                                    type="button"
+                                    id="removeCertificateImage">
+                                    Remove Image
+                                </button>
+
+                            </div>
+
+                            <!-- FILE INPUT -->
+                            <input
+                                type="file"
+                                id="certificateImage"
+                                accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                                hidden>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            rows="4"
+                            placeholder="Describe your certificate..."></textarea>
+
+                    </div>
+
+                    <!-- DISPLAY ORDER -->
+                    <div class="form-group">
+
+                        <label for="sortOrder">
+                            Display Order
+                        </label>
+
+                        <input
+                            type="number"
+                            id="sortOrder"
+                            value="0">
+
+                    </div>
+
+                    <!-- VISIBILITY -->
+                    <div class="form-group">
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="isVisible"
+                                checked>
+
+                            Display on public portfolio
+                        </label>
+
+                    </div>
+
+                    <!-- FORM ACTIONS -->
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="saveBtn">
+                            Save Certificate
+                        </button>
+
+                        <button
+                            type="button"
+                            id="cancelBtn">
+                            Cancel
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- CERTIFICATE LIST -->
+            <section class="management-section">
+
+                <div class="section-heading">
+
+                    <h2>Your Certificates</h2>
+
+                    <p>
+                        Manage all certificates in your portfolio.
+                    </p>
+
+                </div>
+
+                <div id="certificateList">
+                    <p>Loading certificates...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="supabase-config.js"></script>
+
+    <!-- CERTIFICATE JAVASCRIPT -->
+    <script src="certificates.js"></script>
+
+</body>
+</html>

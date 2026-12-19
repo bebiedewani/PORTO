@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Project Detail</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf9f6;
+            color: #554033;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: 0 auto;
+            padding: 65px 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 35px;
+            color: #76533e;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .project-header {
+            margin-bottom: 35px;
+        }
+
+        .project-category {
+            display: inline-block;
+            background: #efe7dd;
+            color: #76533e;
+            padding: 7px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+            color: #543c2e;
+        }
+
+        .project-description {
+            font-size: 18px;
+            color: #817a73;
+            max-width: 800px;
+        }
+
+        .project-cover {
+            width: 100%;
+            max-height: 520px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid #e3ded5;
+            margin: 20px 0 40px;
+        }
+
+        .project-section {
+            background: #fff;
+            border: 1px solid #e2ded6;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 25px;
+        }
+
+        .project-section h2 {
+            color: #543c2e;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .project-full-description {
+            color: #77716b;
+            white-space: pre-line;
+        }
+
+        .technology-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .technology-item {
+            background: #f0e9df;
+            color: #76533e;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 14px;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 10px;
+            background: #684832;
+            color: white;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .action-button:hover {
+            background: #4e3627;
+            transform: translateY(-2px);
+        }
+
+        .action-button.secondary {
+            background: #eee7de;
+            color: #684832;
+        }
+
+        .action-button.secondary:hover {
+            background: #e2d7ca;
+        }
+
+        .loading,
+        .error-message {
+            text-align: center;
+            padding: 80px 20px;
+            color: #817a73;
+            font-size: 18px;
+        }
+
+        .error-message h2 {
+            color: #543c2e;
+            margin-bottom: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 0;
+            }
+
+            .project-section {
+                padding: 23px;
+            }
+
+            .project-actions {
+                flex-direction: column;
+            }
+
+            .action-button {
+                text-align: center;
+            }
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .feature-list li {
+            background: #f5f0e9;
+            border: 1px solid #e8dfd4;
+            border-radius: 12px;
+            padding: 15px 18px;
+            color: #684832;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <a href="index.html" class="back-link">
+            ← Back to Portfolio
+        </a>
+
+        <div id="loading" class="loading">
+            Loading project details...
+        </div>
+
+        <div id="error-message" class="error-message hidden">
+            <h2>Project Not Found</h2>
+            <p id="error-description">
+                The requested project could not be found.
+            </p>
+
+            <br>
+
+            <a href="index.html" class="action-button">
+                Back to Portfolio
+            </a>
+        </div>
+
+        <article id="project-content" class="hidden">
+
+            <header class="project-header">
+
+                <span id="project-category" class="project-category"></span>
+
+                <h1 id="project-title"></h1>
+
+                <p id="project-description" class="project-description"></p>
+
+            </header>
+
+            <img
+                id="project-cover"
+                class="project-cover hidden"
+                alt="Project Cover"
+            >
+
+            <section class="project-section">
+
+                <h2>About This Project</h2>
+
+                <p
+                    id="project-full-description"
+                    class="project-full-description"
+                ></p>
+
+            </section>
+
+            <!-- KEY FEATURES -->
+            <section class="project-section">
+
+                <h2>Key Features</h2>
+
+                <ul id="project-features" class="feature-list"></ul>
+
+            </section>
+
+            <!-- DEVELOPMENT PROCESS -->
+            <section class="project-section">
+
+                <h2>Development Process</h2>
+
+                <p
+                    id="project-development-process"
+                    class="project-full-description"
+                ></p>
+
+            </section>
+
+            <section class="project-section">
+
+                <h2>Technologies Used</h2>
+
+                <div
+                    id="project-technologies"
+                    class="technology-list"
+                ></div>
+
+            </section>
+
+            <section class="project-section">
+
+                <h2>Project Links</h2>
+
+                <p class="project-description">
+                    Explore the live project or view its source code.
+                </p>
+
+                <div id="project-actions" class="project-actions"></div>
+
+            </section>
+
+        </article>
+
+    </main>
+
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIGURATION -->
+    <script src="supabase-config.js"></script>
+
+    <!-- PROJECT DETAIL SCRIPT -->
+    <script>
+
+        // =====================================
+        // HELPER FUNCTIONS
+        // =====================================
+
+        function safeUrl(value) {
+            if (!value) return null;
+
+            try {
+                const url = new URL(value);
+
+                if (url.protocol === "https:" || url.protocol === "http:") {
+                    return url.href;
+                }
+
+                return null;
+
+            } catch {
+                return null;
+            }
+        }
+
+
+        function showError(message) {
+            document.getElementById("loading").classList.add("hidden");
+
+            document.getElementById("project-content").classList.add("hidden");
+
+            document.getElementById("error-description").textContent = message;
+
+            document.getElementById("error-message").classList.remove("hidden");
+        }
+
+
+        // =====================================
+        // LOAD PROJECT FROM SUPABASE
+        // =====================================
+
+        async function loadProjectDetail() {
+
+            const params = new URLSearchParams(window.location.search);
+
+            const slug = params.get("slug");
+
+            if (!slug) {
+                showError("Project URL does not contain a valid slug.");
+                return;
+            }
+
+            try {
+
+                const { data: project, error } = await supabaseClient
+                    .from("projects")
+                    .select(`
+                        id,
+                        title,
+                        slug,
+                        description,
+                        long_description,
+                        category,
+                        technologies,
+                        features,
+                        development_process,
+                        cover_image_url,
+                        demo_url,
+                        github_url,
+                        status
+                    `)
+                    .eq("slug", slug)
+                    .eq("status", "published")
+                    .maybeSingle();
+
+                if (error) throw error;
+
+                if (!project) {
+                    showError("This project does not exist or has not been published.");
+                    return;
+                }
+                console.log("PROJECT DATA:", project);
+                console.log("FEATURES:", project.features);
+                console.log("DEVELOPMENT:", project.development_process);
+
+                async function loadProject() {
+
+                    // Mengambil data proyek dari Supabase
+                    const { data: project, error } = await supabaseClient
+                        .from("projects")
+                        .select("*")
+                        .eq("slug", slug)
+                        .eq("status", "published")
+                        .single();
+
+                    if (error || !project) {
+                        console.error(error);
+                        return;
+                    }
+
+                    // Menampilkan informasi proyek
+                    document.getElementById("project-title").textContent =
+                        project.title;
+
+                    document.getElementById("project-description").textContent =
+                        project.description;
+
+
+                    // DISPLAY PROJECT FEATURES
+
+                    const featureContainer =
+                        document.getElementById("project-features");
+
+                    featureContainer.innerHTML = "";
+
+                    const features = Array.isArray(project.features)
+                        ? project.features
+                        : [];
+
+                    if (features.length > 0) {
+                        features.forEach(feature => {
+                            const li = document.createElement("li");
+                            li.textContent = feature;
+                            featureContainer.appendChild(li);
+                        });
+                    } else {
+                        featureContainer.textContent = "No features available.";
+                    }
+
+
+                    // DISPLAY DEVELOPMENT PROCESS
+
+                    document.getElementById("project-development-process").textContent =
+                        project.development_process ||
+                        "Development process is not available yet.";
+
+                }
+
+                // =====================================
+                // DISPLAY PROJECT INFORMATION
+                // =====================================
+
+                document.title = "PORTO | " + project.title;
+
+                document.getElementById("project-title").textContent =
+                    project.title || "Untitled Project";
+
+                document.getElementById("project-category").textContent =
+                    project.category || "Project";
+
+                document.getElementById("project-description").textContent =
+                    project.description || "No description available.";
+                
+                document.getElementById("project-full-description").textContent =
+                    project.long_description || project.description || "No detailed description available.";
+
+
+
+                // =====================================
+                // PROJECT COVER IMAGE
+                // =====================================
+
+                const cover = document.getElementById("project-cover");
+
+                const coverUrl = safeUrl(project.cover_image_url);
+
+                if (coverUrl) {
+                    cover.src = coverUrl;
+                    cover.alt = project.title;
+                    cover.classList.remove("hidden");
+
+                    cover.onerror = function () {
+                        cover.classList.add("hidden");
+                    };
+                }
+
+
+                // =====================================
+                // TECHNOLOGIES
+                // =====================================
+
+                const technologyContainer =
+                    document.getElementById("project-technologies");
+
+                const technologies = Array.isArray(project.technologies)
+                    ? project.technologies
+                    : [];
+
+                if (technologies.length > 0) {
+
+                    technologyContainer.innerHTML = "";
+
+                    technologies.forEach(technology => {
+
+                        const span = document.createElement("span");
+
+                        span.className = "technology-item";
+
+                        span.textContent = technology;
+
+                        technologyContainer.appendChild(span);
+
+                    });
+
+                } else {
+
+                    technologyContainer.textContent =
+                        "No technologies listed.";
+
+                }
+
+
+                // =====================================
+                // PROJECT LINKS
+                // =====================================
+
+                const actions = document.getElementById("project-actions");
+
+                actions.innerHTML = "";
+
+                const demoUrl = safeUrl(project.demo_url);
+                const githubUrl = safeUrl(project.github_url);
+
+                if (demoUrl) {
+
+                    const demoButton = document.createElement("a");
+
+                    demoButton.href = demoUrl;
+                    demoButton.target = "_blank";
+                    demoButton.rel = "noopener noreferrer";
+                    demoButton.className = "action-button";
+                    demoButton.textContent = "Live Demo";
+
+                    actions.appendChild(demoButton);
+
+                }
+
+                if (githubUrl) {
+
+                    const githubButton = document.createElement("a");
+
+                    githubButton.href = githubUrl;
+                    githubButton.target = "_blank";
+                    githubButton.rel = "noopener noreferrer";
+                    githubButton.className = "action-button secondary";
+                    githubButton.textContent = "GitHub Repository";
+
+                    actions.appendChild(githubButton);
+
+                }
+
+                if (!demoUrl && !githubUrl) {
+
+                    actions.textContent =
+                        "Project links are not available yet.";
+
+                }
+
+
+                // =====================================
+                // SHOW PROJECT CONTENT
+                // =====================================
+
+                document.getElementById("loading").classList.add("hidden");
+
+                document.getElementById("project-content").classList.remove("hidden");
+
+            } catch (error) {
+
+                console.error("Project Detail Error:", error);
+
+                showError("Failed to load project details. Please try again later.");
+
+            }
+
+        }
+
+
+        // START
+        loadProjectDetail();
+
+    </script>
+
+</body>
+</html>

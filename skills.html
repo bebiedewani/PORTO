@@ -1,0 +1,684 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Technical Skills</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #faf8f5;
+            color: #4e3424;
+            font-family: Arial, sans-serif;
+        }
+
+        .skill-page {
+            min-height: 100vh;
+            padding: 55px 20px;
+        }
+
+        .skill-container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 45px;
+            color: #76563e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #b58a52;
+        }
+
+        .skill-label {
+            color: #b58a52;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .skill-title {
+            font-size: clamp(38px, 7vw, 64px);
+            margin: 0 0 20px;
+            color: #513a2b;
+        }
+
+        .skill-description {
+            max-width: 700px;
+            color: #81766e;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .skill-card {
+            background: #fff;
+            border: 1px solid #e8dfd5;
+            border-radius: 18px;
+            padding: 35px;
+            margin-top: 40px;
+        }
+
+        .skill-card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #513a2b;
+        }
+
+        .skill-list {
+            padding-left: 20px;
+            color: #75685f;
+            line-height: 2;
+        }
+
+        .skill-category {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 17px;
+            background: #f1e8df;
+            border-radius: 30px;
+            color: #76563e;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 14px 25px;
+            background: #65452f;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .back-button:hover {
+            background: #4e3424;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .skill-page {
+                padding: 35px 18px;
+            }
+
+            .skill-card {
+                padding: 25px 20px;
+            }
+        }
+
+        .progress-item {
+            margin-top: 25px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #65452f;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #eee7df;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #98704d, #c5a47c);
+            border-radius: 20px;
+            transition: width 1.5s ease;
+        }
+
+        .related-project-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .related-project-card {
+            display: block;
+            overflow: hidden;
+            border: 1px solid #e8dfd5;
+            border-radius: 13px;
+            text-decoration: none;
+            color: #513a2b;
+            background: #fff;
+            transition: .3s ease;
+        }
+
+        .related-project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,.07);
+        }
+
+        .related-project-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            background: #f1e8df;
+        }
+
+        .related-project-content {
+            padding: 18px;
+        }
+
+        .related-project-content h3 {
+            font-size: 17px;
+            margin: 0 0 10px;
+        }
+
+        .related-project-content p {
+            font-size: 13px;
+            color: #81766e;
+            line-height: 1.7;
+            margin: 0 0 12px;
+        }
+
+        .project-tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .project-tech-tags span {
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f1e8df;
+            color: #76563e;
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .related-project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="skill-page">
+        <div class="skill-container">
+
+            <a href="index.html#skills" class="back-link">
+                ← Back to Portfolio
+            </a>
+
+            <p class="skill-label">MY TECHNICAL EXPERTISE</p>
+
+            <h1 class="skill-title" id="skill-title">
+                Loading...
+            </h1>
+
+            <span class="skill-category" id="skill-category"></span>
+
+            <p class="skill-description" id="skill-description"></p>
+
+            <section class="skill-card">
+                <h2>Skill Proficiency</h2>
+                <p class="skill-description">
+                    My current technical proficiency in this technology.
+                </p>
+
+                <div id="skill-progress"></div>
+            </section>
+
+            <section class="skill-card">
+                <h2>Overview</h2>
+                <p id="skill-overview" class="skill-description"></p>
+            </section>
+
+            <section class="skill-card">
+                <h2>Key Knowledge</h2>
+                <ul class="skill-list" id="skill-topics"></ul>
+            </section>
+
+            <section class="skill-card">
+                <h2>Application</h2>
+                <p id="skill-application" class="skill-description"></p>
+            </section>
+
+            <section class="skill-card related-projects">
+                <h2>Related Projects</h2>
+
+                <p class="skill-description">
+                    Projects developed using this technology.
+                </p>
+
+                <div id="related-project-grid" class="related-project-grid">
+                    <p class="skill-description">Loading projects...</p>
+                </div>
+            </section>
+
+            <a href="index.html#skills" class="back-button">
+                Back to Portfolio
+            </a>
+
+        </div>
+    </main>
+
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- SUPABASE CONFIGURATION -->
+    <script src="supabase-config.js"></script>
+
+    <script>
+        const skills = {
+        html: {
+            title: "HTML",
+            category: "Web Development",
+            level: 90,
+            description: "HTML is the standard markup language used to structure content on web pages.",
+            overview: "HTML provides the basic structure of a website, including headings, paragraphs, images, links, forms, and other elements.",
+            topics: [
+                "HTML document structure",
+                "Semantic HTML",
+                "Forms and input elements",
+                "Links and images",
+                "Tables and lists"
+            ],
+            application: "Used to build the structure and content of web applications and websites."
+        },
+
+        css: {
+            title: "CSS",
+            category: "Web Design",
+            level: 90,
+            description: "CSS is used to style and organize the visual appearance of web pages.",
+            overview: "CSS controls colors, typography, spacing, layouts, animations, and responsive website designs.",
+            topics: [
+                "Selectors and properties",
+                "Flexbox",
+                "CSS Grid",
+                "Responsive design",
+                "Transitions and animations"
+            ],
+            application: "Used to create attractive, consistent, and responsive website interfaces."
+        },
+
+        javascript: {
+            title: "JavaScript",
+            category: "Programming",
+            level: 85,
+            description: "JavaScript is a programming language used to create dynamic and interactive web applications.",
+            overview: "JavaScript enables websites to respond to user interactions and process data dynamically.",
+            topics: [
+                "Variables and data types",
+                "Functions",
+                "DOM manipulation",
+                "Events",
+                "Async and Await",
+                "API integration"
+            ],
+            application: "Used to develop interactive interfaces, process user input, and communicate with APIs."
+        },
+
+        python: {
+            title: "Python",
+            category: "Programming",
+            level: 70,
+            description: "Python is a versatile programming language known for its readable syntax.",
+            overview: "Python can be used for application development, automation, data processing, and backend programming.",
+            topics: [
+                "Variables and data types",
+                "Conditional statements",
+                "Loops",
+                "Functions",
+                "Object-oriented programming",
+                "Modules and packages"
+            ],
+            application: "Used for programming logic, automation, data processing, and backend development."
+        },
+
+        react: {
+            title: "React",
+            category: "Frontend Development",
+            level: 70,
+            description: "React is a JavaScript library for building component-based user interfaces.",
+            overview: "React helps developers build reusable UI components and manage application interfaces efficiently.",
+            topics: [
+                "Components",
+                "JSX",
+                "Props and State",
+                "React Hooks",
+                "Event handling",
+                "Component rendering"
+            ],
+            application: "Used to build modern, interactive, and reusable frontend interfaces."
+        },
+
+        mysql: {
+            title: "MySQL",
+            category: "Database Management",
+            level: 90,
+            description: "MySQL is a relational database management system used to store and manage structured data.",
+            overview: "MySQL organizes information into tables and supports queries to retrieve, insert, update, and delete data.",
+            topics: [
+                "Database and table creation",
+                "SQL queries",
+                "INSERT, UPDATE, DELETE",
+                "JOIN operations",
+                "Primary and Foreign Keys",
+                "Database relationships"
+            ],
+            application: "Used to manage application data, user information, transactions, and other structured records."
+        },
+
+        git: {
+            title: "Git",
+            category: "Version Control",
+            level: 90,
+            description: "Git is a version control system used to track changes in source code.",
+            overview: "Git allows developers to manage code versions, collaborate with others, and maintain project history.",
+            topics: [
+                "Git initialization",
+                "Commit and push",
+                "Branch management",
+                "Merge operations",
+                "GitHub integration",
+                "Version history"
+            ],
+            application: "Used to track project changes and collaborate through repositories such as GitHub."
+        },
+
+        flutter: {
+            title: "Flutter",
+            category: "Mobile Development",
+            level: 85,
+            description: "Flutter is a framework for building applications across multiple platforms using Dart.",
+            overview: "Flutter provides a widget-based approach for creating mobile, web, and desktop application interfaces.",
+            topics: [
+                "Dart programming",
+                "Flutter widgets",
+                "Layouts",
+                "State management",
+                "Navigation",
+                "API integration"
+            ],
+            application: "Used to develop cross-platform applications with a consistent user interface."
+        }
+    };
+
+
+    // ==========================================
+    // HELPER: HTML ESCAPE
+    // ==========================================
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+
+    // ==========================================
+    // LOAD RELATED PROJECTS FROM SUPABASE
+    // ==========================================
+
+    async function loadRelatedProjects(skillName) {
+        const container = document.getElementById("related-project-grid");
+
+        if (!container) return;
+
+        container.innerHTML = `
+            <p class="skill-description">Loading projects...</p>
+        `;
+
+        try {
+            const { data: projects, error } = await supabaseClient
+                .from("projects")
+                .select(`
+                    id,
+                    title,
+                    slug,
+                    description,
+                    category,
+                    technologies,
+                    cover_image_url,
+                    demo_url,
+                    github_url,
+                    status,
+                    sort_order,
+                    is_featured
+                `)
+                .eq("status", "published")
+                .order("sort_order", { ascending: true });
+
+            if (error) {
+                throw error;
+            }
+
+            // Filter project berdasarkan teknologi skill
+            const relatedProjects = (projects || []).filter(project => {
+                const technologies = Array.isArray(project.technologies)
+                    ? project.technologies
+                    : [];
+
+                return technologies.some(technology =>
+                    String(technology).trim().toLowerCase() ===
+                    skillName.trim().toLowerCase()
+                );
+            });
+
+            // Jika tidak ada proyek yang cocok
+            if (relatedProjects.length === 0) {
+                container.innerHTML = `
+                    <p class="skill-description">
+                        No projects found for ${escapeHTML(skillName)}.
+                    </p>
+                `;
+                return;
+            }
+
+            // Tampilkan project cards
+            container.innerHTML = relatedProjects.map(project => {
+
+                const technologies = Array.isArray(project.technologies)
+                    ? project.technologies
+                    : [];
+
+                const projectUrl = project.slug
+                    ? `project-detail.html?slug=${encodeURIComponent(project.slug)}`
+                    : "#";
+
+                const imageHTML = project.cover_image_url
+                    ? `
+                        <img
+                            src="${escapeHTML(project.cover_image_url)}"
+                            alt="${escapeHTML(project.title)}"
+                            loading="lazy"
+                        >
+                    `
+                    : "";
+
+                const technologyHTML = technologies.map(technology => `
+                    <span>${escapeHTML(technology)}</span>
+                `).join("");
+
+                return `
+                    <a
+                        href="${projectUrl}"
+                        class="related-project-card"
+                    >
+                        ${imageHTML}
+
+                        <div class="related-project-content">
+
+                            <span class="project-category">
+                                ${escapeHTML(project.category || "Project")}
+                            </span>
+
+                            <h3>
+                                ${escapeHTML(project.title)}
+                            </h3>
+
+                            <p>
+                                ${escapeHTML(project.description || "No description available.")}
+                            </p>
+
+                            <div class="project-tech-tags">
+                                ${technologyHTML}
+                            </div>
+
+                        </div>
+                    </a>
+                `;
+
+            }).join("");
+
+        } catch (error) {
+            console.error("Related Projects Error:", error);
+
+            container.innerHTML = `
+                <p class="skill-description">
+                    Failed to load related projects.
+                    Please try again later.
+                </p>
+            `;
+        }
+    }
+
+
+    // ==========================================
+    // GET SELECTED SKILL FROM URL
+    // ==========================================
+
+    const params = new URLSearchParams(window.location.search);
+    const selectedSkill = params.get("skill");
+
+    const skill = skills[selectedSkill];
+
+
+    // ==========================================
+    // DISPLAY SKILL DETAIL
+    // ==========================================
+
+    if (skill) {
+
+        document.title = "PORTO | " + skill.title;
+
+        document.getElementById("skill-title").textContent =
+            skill.title;
+
+        // Skill Progress
+        const progressContainer = document.getElementById("skill-progress");
+
+        progressContainer.innerHTML = `
+            <div class="progress-item">
+
+                <div class="progress-info">
+                    <span>${escapeHTML(skill.title)}</span>
+                    <span>${skill.level}%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        id="progress-fill"
+                    ></div>
+                </div>
+
+            </div>
+        `;
+
+        setTimeout(() => {
+            const progressFill = document.getElementById("progress-fill");
+
+            if (progressFill) {
+                progressFill.style.width = skill.level + "%";
+            }
+        }, 100);
+
+        // Category
+        document.getElementById("skill-category").textContent =
+            skill.category;
+
+        // Description
+        document.getElementById("skill-description").textContent =
+            skill.description;
+
+        // Overview
+        document.getElementById("skill-overview").textContent =
+            skill.overview;
+
+        // Application
+        document.getElementById("skill-application").textContent =
+            skill.application;
+
+        // Key Knowledge
+        const topics = document.getElementById("skill-topics");
+
+        topics.innerHTML = "";
+
+        skill.topics.forEach(topic => {
+            const li = document.createElement("li");
+            li.textContent = topic;
+            topics.appendChild(li);
+        });
+
+        // LOAD RELATED PROJECTS
+        loadRelatedProjects(skill.title);
+
+    } else {
+
+        document.title = "PORTO | Skills";
+
+        document.getElementById("skill-title").textContent =
+            "Skill Not Found";
+
+        document.getElementById("skill-description").textContent =
+            "The skill you are looking for is not available.";
+
+        document.getElementById("skill-category").textContent =
+            "PORTO";
+
+        document.getElementById("skill-overview").textContent =
+            "Please return to the portfolio and select an available skill.";
+
+        document.getElementById("skill-application").textContent =
+            "Select one of the available skills from the portfolio.";
+
+        document.getElementById("skill-topics").innerHTML =
+            "<li>HTML</li><li>CSS</li><li>JavaScript</li>";
+
+        document.getElementById("skill-progress").innerHTML = "";
+
+        document.getElementById("related-project-grid").innerHTML =
+            "<p>Please select an available skill.</p>";
+    }
+    </script>
+
+</body>
+</html>

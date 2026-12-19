@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="id">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Profile Management</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- PROFILE MANAGEMENT FORM CSS -->
+    <style>
+
+        #profile-form {
+            background: #ffffff;
+            border: 1px solid #eee8e0;
+            border-radius: 13px;
+            padding: 28px;
+            max-width: 850px;
+        }
+
+        #profile-form > div {
+            margin-bottom: 20px;
+        }
+
+        #profile-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #302820;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #profile-form input,
+        #profile-form textarea {
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #eee8e0;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #302820;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        #profile-form input:focus,
+        #profile-form textarea:focus {
+            border-color: #65452f;
+        }
+
+        #profile-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        #save-button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #65452f;
+            color: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        #save-button:hover {
+            background: #493020;
+        }
+
+        #save-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        #status-message {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #65452f;
+        }
+
+        @media (max-width: 700px) {
+            #profile-form {
+                padding: 18px;
+            }
+        }
+
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+</head>
+
+<body>
+
+<div id="dashboard-app" class="dashboard-layout" hidden>
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            PORTO
+        </a>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="projects.html" class="nav-link">
+                    <span class="nav-icon">▣</span>
+                    Projects
+                </a>
+
+                <a href="skills.html" class="nav-link">
+                    <span class="nav-icon">⌘</span>
+                    Skills
+                </a>
+
+                <a href="profile-management.html" class="nav-link active">
+                    <span class="nav-icon">◉</span>
+                    About Me
+                </a>
+
+                <a href="messages.html" class="nav-link">
+                    <span class="nav-icon">✉</span>
+                    Messages
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="view-portfolio">
+                <span>↗</span>
+                View Portfolio
+            </a>
+
+            <button type="button"
+                    id="logout-button"
+                    class="logout-button">
+
+                <span>⇥</span>
+                Sign Out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">
+                    PORTFOLIO MANAGEMENT
+                </span>
+
+                <h1>Profile Management</h1>
+
+                <p>
+                    Manage your personal information.
+                </p>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span id="admin-email">Loading...</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="management-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">PERSONAL INFORMATION</span>
+                    <h2>About Me</h2>
+                </div>
+
+            </div>
+
+
+            <form id="profile-form">
+
+                <div>
+                    <label for="full_name">Full Name</label>
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           required>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="headline">Professional Headline</label>
+                    <input type="text"
+                           id="headline"
+                           name="headline">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="location">Location</label>
+                    <input type="text"
+                           id="location"
+                           name="location">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="short_bio">Short Bio</label>
+                    <textarea id="short_bio"
+                              name="short_bio"
+                              rows="3"></textarea>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="about">About Me Description</label>
+                    <textarea id="about"
+                              name="about"
+                              rows="6"></textarea>
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="profile_image_url">Profile Image URL</label>
+                    <input type="url"
+                           id="profile_image_url"
+                           name="profile_image_url">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email"
+                           id="email"
+                           name="email">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="phone">Phone</label>
+                    <input type="text"
+                           id="phone"
+                           name="phone">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="linkedin_url">LinkedIn URL</label>
+                    <input type="url"
+                           id="linkedin_url"
+                           name="linkedin_url">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="github_url">GitHub URL</label>
+                    <input type="url"
+                           id="github_url"
+                           name="github_url">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="website_url">Website URL</label>
+                    <input type="url"
+                           id="website_url"
+                           name="website_url">
+                </div>
+
+                <br>
+
+                <button type="submit" id="save-button">
+                    Save Profile
+                </button>
+
+                <p id="status-message" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <span>© 2026 PORTO. All rights reserved.</span>
+            <span>Designed with purpose.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="supabase-config.js"></script>
+<script src="profile-management.js"></script>
+
+</body>
+</html>

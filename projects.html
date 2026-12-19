@@ -1,0 +1,548 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Projects Management</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* =================================
+           PROJECTS PAGE
+        ================================= */
+
+        .projects-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0 22px;
+        }
+
+        .projects-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid #e9e4dc;
+            border-radius: 12px;
+            padding: 12px 16px;
+            min-width: 260px;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .projects-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+            font-size: 14px;
+            color: #46382e;
+            background: transparent;
+        }
+
+        .filter-select {
+            padding: 12px 15px;
+            border: 1px solid #e9e4dc;
+            border-radius: 12px;
+            background: white;
+            color: #594635;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .add-project-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 13px 20px;
+            background: #704f39;
+            color: white;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .25s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .add-project-btn:hover {
+            background: #533925;
+            transform: translateY(-2px);
+        }
+
+        .projects-table-card {
+            background: white;
+            border: 1px solid #ebe6de;
+            border-radius: 17px;
+            overflow: hidden;
+        }
+
+        .projects-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        .projects-table th {
+            background: #faf8f5;
+            color: #948a7e;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            text-align: left;
+            padding: 18px;
+            border-bottom: 1px solid #eee9e1;
+        }
+
+        .projects-table td {
+            padding: 17px 18px;
+            border-bottom: 1px solid #f0ede8;
+            color: #51483f;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .projects-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .project-title-cell {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 210px;
+        }
+
+        .project-thumbnail {
+            width: 54px;
+            height: 48px;
+            border-radius: 9px;
+            object-fit: cover;
+            background: #f3eee7;
+            flex-shrink: 0;
+        }
+
+        .project-name {
+            font-weight: 700;
+            color: #352c24;
+            margin-bottom: 4px;
+        }
+
+        .project-category {
+            font-size: 11px;
+            color: #9b9186;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+
+        .status-published {
+            background: #e9f5eb;
+            color: #478252;
+        }
+
+        .status-draft {
+            background: #f5eee4;
+            color: #97744a;
+        }
+
+        .featured-label {
+            color: #a77c43;
+            font-weight: 700;
+            font-size: 11px;
+        }
+
+        .normal-label {
+            color: #aaa097;
+            font-size: 11px;
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-btn {
+            width: 33px;
+            height: 33px;
+            border: 1px solid #eee8df;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #70513c;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            background: #f5eee6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            color: #b59a7d;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: #3b3027;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: #999087;
+        }
+
+        .projects-count {
+            color: #93877b;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .loading-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94877b;
+        }
+
+        .error-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #b64e43;
+        }
+
+        .page-intro {
+            color: #948a7e;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+
+        /* PROJECT ACTIONS */
+
+        .project-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn {
+            width: 34px;
+            height: 34px;
+            border: 1px solid #eee8df;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            color: #70513c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .action-btn:hover {
+            background: #f5eee6;
+            border-color: #d9c8b5;
+        }
+
+        .delete-btn {
+            color: #b64e43;
+        }
+
+        .delete-btn:hover {
+            background: #fff0ee;
+            border-color: #e8c3bd;
+        }
+
+        @media (max-width: 768px) {
+            .projects-toolbar {
+                align-items: stretch;
+            }
+
+            .projects-search {
+                max-width: none;
+                width: 100%;
+            }
+
+            .add-project-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="dashboard-app" class="dashboard-layout" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            PORTO
+        </a>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="projects.html" class="nav-link active">
+                    <span class="nav-icon">▣</span>
+                    Projects
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">◉</span>
+                    About Me
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">⌘</span>
+                    Skills
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">✉</span>
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="view-portfolio">
+                <span>↗</span>
+                View Portfolio
+            </a>
+
+            <button id="logout-button" class="logout-button">
+                <span>⇥</span>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+
+                <span class="eyebrow">CONTENT MANAGEMENT</span>
+
+                <h1>Projects</h1>
+
+                <p>Manage and organize your creative works.</p>
+
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span id="admin-email">Loading...</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE INTRO -->
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+
+                <span class="welcome-label">
+                    YOUR CREATIVE WORKS
+                </span>
+
+                <h2>
+                    Every project tells a story.
+                </h2>
+
+                <p>
+                    Manage your portfolio projects in one elegant workspace.
+                </p>
+
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+
+        </section>
+
+
+        <!-- PROJECTS MANAGEMENT -->
+        <section class="statistics-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="eyebrow">PORTFOLIO CONTENT</span>
+                    <h2>All Projects</h2>
+                    <p class="page-intro">
+                        View and organize all your projects.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- TOOLBAR -->
+            <div class="projects-toolbar">
+
+                <div class="projects-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="search"
+                        id="search-project"
+                        placeholder="Search projects..."
+                    >
+
+                </div>
+
+
+                <select id="filter-status" class="filter-select">
+
+                    <option value="all">All Status</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Draft</option>
+
+                </select>
+
+
+                <a href="project-form.html" class="add-project-btn">
+                    <span>＋</span>
+                    Add New Project
+                </a>
+
+            </div>
+
+
+            <!-- PROJECT TABLE -->
+            <div class="projects-table-card">
+
+                <div id="loading-projects" class="loading-state">
+                    Loading projects...
+                </div>
+
+                <div id="error-projects" class="error-state" hidden>
+                    Failed to load projects.
+                </div>
+
+                <div id="empty-projects" class="empty-state" hidden>
+
+                    <div class="empty-icon">▣</div>
+
+                    <h3>No projects yet</h3>
+
+                    <p>
+                        Your creative works will appear here.
+                    </p>
+
+                </div>
+
+
+                <div id="projects-table-wrapper"
+                     class="table-responsive"
+                     hidden>
+
+                    <table class="projects-table">
+
+                        <thead>
+                            <tr>
+                                <th>Project</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Featured</th>
+                                <th>Order</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="projects-list">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <p id="projects-count" class="projects-count">
+                Loading...
+            </p>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+
+            <span>© 2026 PORTO. All rights reserved.</span>
+
+            <span>Designed with purpose.</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- SUPABASE -->
+<script src="supabase-config.js"></script>
+
+<!-- PROJECTS JAVASCRIPT -->
+<script src="projects.js"></script>
+
+</body>
+</html>

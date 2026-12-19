@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTO | Education Management</title>
+    <link rel="stylesheet" href="admin.css">
+
+    <style>
+        #education-form {
+            background: #fff;
+            border: 1px solid #eee8e0;
+            border-radius: 13px;
+            padding: 28px;
+            max-width: 950px;
+        }
+
+        #education-form .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        #education-form .field { margin-bottom: 18px; }
+
+        #education-form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #302820;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #education-form input,
+        #education-form textarea {
+            box-sizing: border-box;
+            display: block;
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #eee8e0;
+            border-radius: 8px;
+            background: #fff;
+            color: #302820;
+            font: 13px 'DM Sans', sans-serif;
+            outline: none;
+        }
+
+        #education-form input:focus,
+        #education-form textarea:focus {
+            border-color: #65452f;
+        }
+
+        #education-form textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .education-actions,
+        .education-item .item-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .education-btn {
+            padding: 11px 20px;
+            border: 0;
+            border-radius: 8px;
+            background: #65452f;
+            color: #fff;
+            font: 600 13px 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        .education-btn:hover { background: #493020; }
+
+        .education-btn.secondary {
+            background: #eee8e0;
+            color: #493020;
+        }
+
+        .education-btn.danger { background: #9b3d32; }
+
+        .education-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 30px 0 15px;
+            flex-wrap: wrap;
+        }
+
+        .education-list {
+            display: grid;
+            gap: 14px;
+            max-width: 950px;
+        }
+
+        .education-item {
+            background: #fff;
+            border: 1px solid #eee8e0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .education-item h3 {
+            margin: 0 0 6px;
+            color: #302820;
+            font-size: 17px;
+        }
+
+        .education-item p {
+            margin: 5px 0;
+            color: #75685f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .education-status {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #f1e8df;
+            color: #65452f;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        #education-status {
+            margin-top: 14px;
+            color: #65452f;
+            font-size: 13px;
+        }
+
+        @media(max-width:700px) {
+            #education-form { padding: 18px; }
+            #education-form .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<div id="dashboard-app" class="dashboard-layout" hidden>
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span> PORTO
+        </a>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">▦</span>Dashboard
+                </a>
+
+                <a href="projects.html" class="nav-link">
+                    <span class="nav-icon">▣</span>Projects
+                </a>
+
+                <a href="skills.html" class="nav-link">
+                    <span class="nav-icon">⌘</span>Skills
+                </a>
+
+                <a href="profile-management.html" class="nav-link">
+                    <span class="nav-icon">◉</span>About Me
+                </a>
+
+                <a href="education-management.html" class="nav-link active">
+                    <span class="nav-icon">▤</span>Education
+                </a>
+
+                <a href="messages.html" class="nav-link">
+                    <span class="nav-icon">✉</span>Messages
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="view-portfolio">
+                <span>↗</span>View Portfolio
+            </a>
+
+            <button type="button" id="logout-button" class="logout-button">
+                <span>⇥</span>Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <span class="eyebrow">PORTFOLIO MANAGEMENT</span>
+                <h1>Education Management</h1>
+                <p>Manage your educational background.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span id="admin-email">Loading...</span>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="management-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">EDUCATION INFORMATION</span>
+                    <h2 id="form-heading">Add Education</h2>
+                </div>
+            </div>
+
+            <form id="education-form">
+
+                <input type="hidden" id="education-id">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="institution">Institution / School *</label>
+                        <input
+                            id="institution"
+                            required
+                            maxlength="255"
+                            placeholder="Nama universitas atau sekolah">
+                    </div>
+
+                    <div class="field">
+                        <label for="degree">Degree</label>
+                        <input
+                            id="degree"
+                            maxlength="150"
+                            placeholder="Bachelor's Degree, Diploma, SMA">
+                    </div>
+
+                    <div class="field">
+                        <label for="field_of_study">Field of Study</label>
+                        <input
+                            id="field_of_study"
+                            maxlength="150"
+                            placeholder="Information Technology">
+                    </div>
+
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input
+                            id="location"
+                            maxlength="150"
+                            placeholder="Semarang, Indonesia">
+                    </div>
+
+                    <div class="field">
+                        <label for="start_date">Start Date</label>
+                        <input id="start_date" type="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="end_date">End Date</label>
+                        <input id="end_date" type="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="sort_order">Display Order</label>
+                        <input id="sort_order" type="number" value="0">
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="description">Description</label>
+                    <textarea
+                        id="description"
+                        placeholder="Ceritakan fokus studi, pencapaian, atau kegiatan akademik."></textarea>
+                </div>
+
+                <div class="field">
+                    <label>
+                        <input type="checkbox" id="is_current"
+                            style="display:inline;width:auto;margin-right:7px">
+                        I currently study here
+                    </label>
+                </div>
+
+                <div class="field">
+                    <label>
+                        <input type="checkbox" id="is_visible" checked
+                            style="display:inline;width:auto;margin-right:7px">
+                        Show this education on portfolio
+                    </label>
+                </div>
+
+                <div class="education-actions">
+
+                    <button type="submit" class="education-btn" id="save-button">
+                        Save Education
+                    </button>
+
+                    <button
+                        type="button"
+                        class="education-btn secondary"
+                        id="cancel-button"
+                        hidden>
+                        Cancel Edit
+                    </button>
+
+                </div>
+
+                <p id="education-status" role="status"></p>
+
+            </form>
+
+            <div class="education-toolbar">
+
+                <div>
+                    <span class="eyebrow">YOUR RECORDS</span>
+                    <h2>Education List</h2>
+                </div>
+
+            </div>
+
+            <div id="education-list" class="education-list">
+                <p>Loading education data...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="education-management.js"></script>
+
+</body>
+</html>

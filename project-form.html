@@ -1,0 +1,604 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PORTO | Project Form</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        .form-page-intro {
+            margin: 28px 0 22px;
+        }
+
+        .form-page-intro h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #3b3027;
+            margin-bottom: 7px;
+        }
+
+        .form-page-intro p {
+            color: #948a7e;
+            font-size: 13px;
+        }
+
+        .project-form-card {
+            background: #fff;
+            border: 1px solid #ebe6de;
+            border-radius: 18px;
+            padding: 30px;
+            max-width: 1050px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            color: #44372c;
+            margin-bottom: 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #f0ebe4;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 19px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            color: #594a3d;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .form-group label span {
+            color: #b64e43;
+        }
+
+        .form-control {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 15px;
+            border: 1px solid #e9e3da;
+            border-radius: 10px;
+            outline: none;
+            background: #fff;
+            color: #46382e;
+            font-family: inherit;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .form-control:focus {
+            border-color: #987456;
+            box-shadow: 0 0 0 3px rgba(112,79,57,.08);
+        }
+
+        textarea.form-control {
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.7;
+        }
+
+        .form-help {
+            color: #a1988e;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .form-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .option-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 17px;
+            border: 1px solid #eee8df;
+            border-radius: 12px;
+            background: #fcfbf9;
+        }
+
+        .option-card input {
+            width: 17px;
+            height: 17px;
+            accent-color: #704f39;
+            cursor: pointer;
+        }
+
+        .option-card label {
+            color: #594a3d;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 23px;
+            border-top: 1px solid #f0ebe4;
+        }
+
+        .form-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 21px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .cancel-button {
+            border: 1px solid #e9e3da;
+            color: #76695d;
+            background: #fff;
+        }
+
+        .cancel-button:hover {
+            background: #f8f5f1;
+        }
+
+        .save-button {
+            border: none;
+            color: #fff;
+            background: #704f39;
+        }
+
+        .save-button:hover {
+            background: #533925;
+            transform: translateY(-1px);
+        }
+
+        .save-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .form-message {
+            display: none;
+            padding: 13px 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .form-message.error {
+            display: block;
+            background: #fff0ee;
+            color: #a84237;
+            border: 1px solid #f0d1cc;
+        }
+
+        .form-message.success {
+            display: block;
+            background: #edf7ee;
+            color: #397345;
+            border: 1px solid #d5ead8;
+        }
+
+        @media (max-width: 768px) {
+            .project-form-card {
+                padding: 20px;
+            }
+
+            .form-grid,
+            .form-options {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-actions {
+                flex-direction: column-reverse;
+                align-items: stretch;
+            }
+
+            .form-button {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="dashboard-app" class="dashboard-layout" hidden>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            PORTO
+        </a>
+
+        <div class="sidebar-section">
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </a>
+
+                <a href="projects.html" class="nav-link active">
+                    <span class="nav-icon">▣</span>
+                    Projects
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">◉</span>
+                    About Me
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">⌘</span>
+                    Skills
+                </a>
+
+                <a href="admin.html" class="nav-link">
+                    <span class="nav-icon">✉</span>
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="view-portfolio">
+                <span>↗</span>
+                View Portfolio
+            </a>
+
+            <button id="logout-button" class="logout-button">
+                <span>⇥</span>
+                Sign Out
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="page-heading">
+                <span class="eyebrow">CONTENT MANAGEMENT</span>
+                <h1 id="page-title">Add New Project</h1>
+                <p>Create and organize your portfolio project.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="admin-avatar">A</div>
+
+                <div class="admin-info">
+                    <strong>Administrator</strong>
+                    <span id="admin-email">Loading...</span>
+                </div>
+            </div>
+
+        </header>
+
+
+        <section class="welcome-banner">
+
+            <div class="welcome-content">
+                <span class="welcome-label">PROJECT WORKSPACE</span>
+
+                <h2>Give your work a place to shine.</h2>
+
+                <p>
+                    Add the details of your creative project
+                    and make it part of your portfolio.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">✦</div>
+
+        </section>
+
+
+        <section class="form-page-intro">
+
+            <h2 id="form-heading">Project Information</h2>
+
+            <p>
+                Complete the information below to manage your project.
+            </p>
+
+        </section>
+
+
+        <form id="project-form" class="project-form-card">
+
+            <div id="form-message" class="form-message"></div>
+
+
+            <!-- BASIC INFORMATION -->
+            <div class="form-section">
+
+                <h3 class="form-section-title">
+                    Basic Information
+                </h3>
+
+                <div class="form-group">
+                    <label for="title">
+                        Project Title <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        class="form-control"
+                        placeholder="Example: PORTO Personal Portfolio"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="slug">
+                        Project Slug <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="slug"
+                        class="form-control"
+                        placeholder="porto-personal-portfolio"
+                        required
+                    >
+
+                    <small class="form-help">
+                        Digunakan sebagai identitas URL proyek.
+                        Gunakan huruf kecil dan tanda hubung.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <textarea
+                        id="description"
+                        class="form-control"
+                        placeholder="Describe your project..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <input
+                        type="text"
+                        id="category"
+                        class="form-control"
+                        placeholder="Example: Web Development"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="technologies">Technologies</label>
+
+                    <input
+                        type="text"
+                        id="technologies"
+                        class="form-control"
+                        placeholder="HTML, CSS, JavaScript"
+                    >
+
+                    <small class="form-help">
+                        Pisahkan setiap teknologi dengan koma.
+                        Contoh: HTML, CSS, JavaScript.
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- PROJECT LINKS -->
+            <div class="form-section">
+
+                <h3 class="form-section-title">
+                    Project Media & Links
+                </h3>
+
+                
+            <div class="form-group">
+                <label for="cover_image_url">Cover Image URL</label>
+
+                <input
+                    type="url"
+                    id="cover_image_url"
+                    class="form-control"
+                    placeholder="https://example.com/image.jpg"
+                >
+
+                <small class="form-help">
+                    Bisa menggunakan URL gambar eksternal atau upload gambar dari komputer.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="cover_image_file">Upload Cover Image</label>
+
+                <input
+                    type="file"
+                    id="cover_image_file"
+                    class="form-control"
+                    accept="image/jpeg,image/png,image/webp"
+                >
+
+                <small class="form-help">
+                    Format JPG, PNG, atau WebP. Maksimal 5 MB.
+                    Jika memilih gambar baru, gambar tersebut akan menggantikan URL di atas.
+                </small>
+
+                <img
+                    id="cover-preview"
+                    src=""
+                    alt="Cover Preview"
+                    hidden
+                    style="width:100%;max-width:320px;height:180px;object-fit:cover;border-radius:12px;margin-top:12px;border:1px solid #eee8df;"
+                >
+            </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="demo_url">Live Demo URL</label>
+
+                        <input
+                            type="url"
+                            id="demo_url"
+                            class="form-control"
+                            placeholder="https://example.com"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="github_url">GitHub URL</label>
+
+                        <input
+                            type="url"
+                            id="github_url"
+                            class="form-control"
+                            placeholder="https://github.com/username/project"
+                        >
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS -->
+            <div class="form-section">
+
+                <h3 class="form-section-title">
+                    Publishing Settings
+                </h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="status">Project Status</label>
+
+                        <select id="status" class="form-control">
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sort_order">Display Order</label>
+
+                        <input
+                            type="number"
+                            id="sort_order"
+                            class="form-control"
+                            min="0"
+                            value="0"
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-options">
+
+                    <div class="option-card">
+
+                        <input
+                            type="checkbox"
+                            id="is_featured"
+                        >
+
+                        <label for="is_featured">
+                            ✦ Featured Project
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+
+                <a href="projects.html" class="form-button cancel-button">
+                    ← Back to Projects
+                </a>
+
+                <button
+                    type="submit"
+                    id="save-button"
+                    class="form-button save-button"
+                >
+                    <span>✓</span>
+                    Save Project
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <footer class="dashboard-footer">
+            <span>© 2026 PORTO. All rights reserved.</span>
+            <span>Designed with purpose.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="supabase-config.js"></script>
+<script src="project-form.js"></script>
+
+</body>
+</html>
