@@ -234,6 +234,114 @@
                 box-sizing: border-box;
             }
         }
+
+            /* =====================================
+            PROJECT COVER DRAG & DROP
+            ===================================== */
+
+            .cover-dropzone {
+                width: 100%;
+                min-height: 230px;
+                box-sizing: border-box;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                padding: 30px;
+
+                border: 2px dashed #d6c9b8;
+                border-radius: 16px;
+
+                background: #fcfaf7;
+
+                cursor: pointer;
+
+                text-align: center;
+
+                transition:
+                    background .25s ease,
+                    border-color .25s ease,
+                    transform .25s ease;
+            }
+
+            .cover-dropzone:hover {
+                border-color: #987456;
+                background: #f7f2eb;
+            }
+
+            .cover-dropzone.dragover {
+                border-color: #704f39;
+                background: #eee5d8;
+                transform: scale(1.01);
+            }
+
+            .cover-drop-icon {
+                width: 55px;
+                height: 55px;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                margin: 0 auto 15px;
+
+                border-radius: 50%;
+
+                background: #eee5d8;
+                color: #704f39;
+
+                font-size: 30px;
+            }
+
+            .cover-dropzone h4 {
+                font-family: 'Playfair Display', serif;
+                font-size: 21px;
+
+                color: #44372c;
+
+                margin: 0 0 12px;
+            }
+
+            .cover-dropzone p {
+                color: #948a7e;
+                font-size: 13px;
+                line-height: 1.7;
+            }
+
+            .cover-dropzone small {
+                color: #a1988e;
+                font-size: 11px;
+            }
+
+            #cover-preview {
+                display: block;
+
+                width: 100%;
+                max-width: 650px;
+                max-height: 350px;
+
+                object-fit: contain;
+
+                border-radius: 12px;
+            }
+
+            #cover-preview[hidden],
+            #cover-drop-content[hidden],
+            #remove-cover[hidden] {
+                display: none !important;
+            }
+
+            @media (max-width: 768px) {
+                .cover-dropzone {
+                    min-height: 200px;
+                    padding: 20px;
+                }
+
+                #cover-preview {
+                    max-height: 250px;
+                }
+            }
     </style>
 </head>
 
@@ -438,6 +546,7 @@
             </div>
 
 
+            
             <!-- PROJECT LINKS -->
             <div class="form-section">
 
@@ -445,50 +554,68 @@
                     Project Media & Links
                 </h3>
 
-                
-            <div class="form-group">
-                <label for="cover_image_url">Cover Image URL</label>
+                <!-- COVER IMAGE DRAG & DROP -->
+                <div class="form-group full-width">
 
-                <input
-                    type="url"
-                    id="cover_image_url"
-                    class="form-control"
-                    placeholder="https://example.com/image.jpg"
-                >
+                    <label>Project Cover Image</label>
 
-                <small class="form-help">
-                    Bisa menggunakan URL gambar eksternal atau upload gambar dari komputer.
-                </small>
-            </div>
+                    <div id="cover-dropzone" class="cover-dropzone">
 
-            <div class="form-group">
-                <label for="cover_image_file">Upload Cover Image</label>
+                        <input
+                            type="file"
+                            id="cover_image_file"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
 
-                <input
-                    type="file"
-                    id="cover_image_file"
-                    class="form-control"
-                    accept="image/jpeg,image/png,image/webp"
-                >
+                        <div id="cover-drop-content">
 
-                <small class="form-help">
-                    Format JPG, PNG, atau WebP. Maksimal 5 MB.
-                    Jika memilih gambar baru, gambar tersebut akan menggantikan URL di atas.
-                </small>
+                            <div class="cover-drop-icon">
+                                ↑
+                            </div>
 
-                <img
-                    id="cover-preview"
-                    src=""
-                    alt="Cover Preview"
-                    hidden
-                    style="width:100%;max-width:320px;height:180px;object-fit:cover;border-radius:12px;margin-top:12px;border:1px solid #eee8df;"
-                >
-            </div>
+                            <h4>Drag & Drop Your Image</h4>
 
+                            <p>
+                                Tarik gambar dari komputer ke area ini
+                                atau klik untuk memilih gambar.
+                            </p>
+
+                            <small>
+                                JPG, PNG, WebP • Maksimal 5 MB
+                            </small>
+
+                        </div>
+
+                        <img
+                            id="cover-preview"
+                            src=""
+                            alt="Project Cover Preview"
+                            hidden
+                        >
+
+                    </div>
+
+                    <button
+                        type="button"
+                        id="remove-cover"
+                        class="form-button cancel-button"
+                        hidden
+                        style="margin-top:12px;"
+                    >
+                        Remove Image
+                    </button>
+
+                </div>
+
+                <!-- PROJECT URLS -->
                 <div class="form-grid">
 
                     <div class="form-group">
-                        <label for="demo_url">Live Demo URL</label>
+
+                        <label for="demo_url">
+                            Live Demo URL
+                        </label>
 
                         <input
                             type="url"
@@ -496,10 +623,14 @@
                             class="form-control"
                             placeholder="https://example.com"
                         >
+
                     </div>
 
                     <div class="form-group">
-                        <label for="github_url">GitHub URL</label>
+
+                        <label for="github_url">
+                            GitHub URL
+                        </label>
 
                         <input
                             type="url"
@@ -507,12 +638,12 @@
                             class="form-control"
                             placeholder="https://github.com/username/project"
                         >
+
                     </div>
 
                 </div>
 
             </div>
-
 
             <!-- SETTINGS -->
             <div class="form-section">
